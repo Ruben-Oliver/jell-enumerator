@@ -16,7 +16,7 @@ On a remote host:
 The local host was a Jellyfin Docker container on my NAS one hop away.
 The remote host was my friends Jellyfin Docker container. It's important to note this remote host is in the same city as myself, and is *not* behind any kind of proxy (e.g CloudFlare). This means I am lacking testing against hosts that are *very* remote, such as in different countries, and a situation like this might introduce unexpected response times that throw off the statistics.
 
-Both tested instances were running the latest version of Jellyfin available via Docker (at the time of writing, v10.11.5).
+Both tested instances were running the latest version of Jellyfin available via Docker (now 12.4).
 
 This PoC will collect baseline response times for *likely* invalid usernames and determine their median. Then it will attempt logins using a wordlist of usernames (measuring multiple response times for each candidate username), and if a usernames median response time is over 3 standard deviations of the baseline threshold it is considered a likely valid username.
 
